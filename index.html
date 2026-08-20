@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHARP LAB | 샤프 정보 사이트</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+  background: #0b0d10;
+  color: #f5f5f5;
+}
+
+header {
+  padding: 55px 20px 45px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #30343b 0%, #111317 45%, #0b0d10 100%);
+  border-bottom: 1px solid #292d33;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.logo span {
+  color: #69a7ff;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #9ca3af;
+}
+
+.search-box {
+  max-width: 650px;
+  margin: 30px auto 0;
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 16px 20px;
+  border: 1px solid #343941;
+  border-radius: 14px;
+  outline: none;
+  background: #171a1f;
+  color: white;
+  font-size: 16px;
+}
+
+.search-box button {
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  background: #69a7ff;
+  color: #08101d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  background: #111317;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav button {
+  border: 1px solid #30343b;
+  background: #181b20;
+  color: #ddd;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: #69a7ff;
+  color: #08101d;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 18px 80px;
+}
+
+.section-title {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(145deg, #181b20, #111317);
+  border: 1px solid #2b3037;
+  border-radius: 20px;
+  padding: 22px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #69a7ff;
+  box-shadow: 0 10px 35px rgba(0,0,0,.35);
+}
+
+.brand {
+  font-size: 13px;
+  color: #69a7ff;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  margin: 8px 0 15px;
+  font-size: 23px;
+}
+
+.spec {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #292d33;
+  color: #b9bec7;
+}
+
+.spec strong {
+  color: white;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #222831;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.about {
+  margin-top: 55px;
+  padding: 28px;
+  background: #15181d;
+  border: 1px solid #292d33;
+  border-radius: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #777f8c;
+  border-top: 1px solid #292d33;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:600px) {
+  .logo {
+    font-size: 31px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box button {
+    padding: 14px;
+  }
+
+  nav {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SHARP <span>LAB</span></div>
+  <div class="subtitle">Mechanical Pencil Database ✏️</div>
+
+  <div class="search-box">
+    <input id="search" type="text" placeholder="샤프 이름을 검색해보세요...">
+    <button onclick="searchPencils()">검색</button>
+  </div>
+</header>
+
+<nav>
+  <button onclick="filterBrand('all')">전체</button>
+  <button onclick="filterBrand('pentel')">Pentel</button>
+  <button onclick="filterBrand('staedtler')">Staedtler</button>
+  <button onclick="filterBrand('zebra')">Zebra</button>
+  <button onclick="filterBrand('faber')">Faber-Castell</button>
+</nav>
+
+<main>
+
+<h2 class="section-title">🔥 인기 샤프</h2>
+
+<div class="grid" id="pencilGrid">
+
+  <div class="card" data-brand="pentel" data-name="그래프기어 1000">
+    <div class="brand">Pentel</div>
+    <h3>그래프기어 1000</h3>
+
+    <div class="spec">
+      <span>심 굵기</span>
+      <strong>0.3 / 0.5 / 0.7 / 0.9</strong>
+    </div>
+
+    <div class="spec">
+      <span>촉</span>
+      <strong>수납식</strong>
+    </div>
+
+    <div class="spec">
+      <span>용도</span>
+      <strong>제도 / 필기</strong>
+    </div>
+
+    <span class="tag">인기 모델</span>
+  </div>
+
+
+  <div class="card" data-brand="pentel" data-name="그래프 1000">
+    <div class="brand">Pentel</div>
+    <h3>그래프 1000</h3>
+
+    <div class="spec">
+      <span>심 굵기</span>
+      <strong>0.3 / 0.4 / 0.5 / 0.7 / 0.9</strong>
+    </div>
+
+    <div class="spec">
+      <span>촉</span>
+      <strong>고정식</strong>
+    </div>
+
+    <div class="spec">
+      <span>용도</span>
+      <strong>제도 / 필기</strong>
+    </div>
+
+    <span class="tag">스테디셀러</span>
+  </div>
+
+
+  <div class="card" data-brand="staedtler" data-name="925 25">
+    <div class="brand">Staedtler</div>
+    <h3>925 25</h3>
+
+    <div class="spec">
+      <span>심 굵기</span>
+      <strong>0.5 mm</strong>
+    </div>
+
+    <div class="spec">
+      <span>촉</span>
+      <strong>고정식</strong>
+    </div>
+
+    <div class="spec">
+      <span>바디</span>
+      <strong>알루미늄</strong>
+    </div>
+
+    <span class="tag">925 시리즈</span>
+  </div>
+
+
+  <div class="card" data-brand="staedtler" data-name="925 35">
+    <div class="brand">Staedtler</div>
+    <h3>925 35</h3>
+
+    <div class="spec">
+      <span>심 굵기</span>
+      <strong>0.5 mm</strong>
+    </div>
+
+    <div class="spec">
+      <span>촉</span>
+      <strong>고정식</strong>
+    </div>
+
+    <div class="spec">
+      <span>바디</span>
+      <strong>메탈</strong>
+    </div>
+
+    <span class="tag">925 시리즈</span>
+  </div>
+
+
+  <div class="card" data-brand="zebra" data-name="델가드">
+    <div class="brand">Zebra</div>
+    <h3>DelGuard</h3>
+
+    <div class="spec">
+      <span>심 굵기</span>
+      <strong>0.3 / 0.5 / 0.7</strong>
+    </div>
+
+    <div class="spec">
+      <span>특징</span>
+      <strong>심 부러짐 방지</strong>
+    </div>
+
+    <div class="spec">
+      <span>용도</span>
+      <strong>필기</strong>
+    </div>
+
+    <span class="tag">필기용</span>
+  </div>
+
+
+  <div class="card" data-brand="faber" data-name="그립 1345">
+    <div class="brand">Faber-Castell</div>
+    <h3>Grip 1345</h3>
+
+    <div class="spec">
+      <span>심 굵기</span>
+      <strong>0.5 mm</strong>
+    </div>
+
+    <div class="spec">
+      <span>그립</span>
+      <strong>삼각 그립</strong>
+    </div>
+
+    <div class="spec">
+      <span>용도</span>
+      <strong>필기</strong>
+    </div>
+
+    <span class="tag">입문용</span>
+  </div>
+
+</div>
+
+
+<div class="about">
+  <h2>✏️ SHARP LAB</h2>
+  <p>
+    다양한 샤프펜슬의 특징과 스펙을 한눈에 볼 수 있는
+    비공식 샤프 정보 사이트입니다.
+  </p>
+  <p>
+    새로운 샤프 정보는 계속 추가될 예정입니다.
+  </p>
+</div>
+
+</main>
+
+<footer>
+  SHARP LAB © 2026 · Mechanical Pencil Database
+</footer>
+
+
+<script>
+
+function filterBrand(brand) {
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    if (brand === "all" || card.dataset.brand === brand) {
+      card.classList.remove("hidden");
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+}
+
+function searchPencils() {
+  const keyword =
+    document.getElementById("search").value.toLowerCase();
+
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    const name =
+      card.dataset.name.toLowerCase();
+
+    if (name.includes(keyword)) {
+      card.classList.remove("hidden");
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+}
+
+document
+  .getElementById("search")
+  .addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      searchPencils();
+    }
+  });
+
+</script>
+
+</body>
+</html>
